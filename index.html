@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Day — Task Reminder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="avatar">T</div>
+        <div class="profile-text">
+          <div class="profile-name">To Do</div>
+          <div class="profile-sub">Daily Reminders</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="all">
+          <span class="nav-icon">&#9728;</span>
+          <span class="nav-label">My Day</span>
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-view="planned">
+          <span class="nav-icon">&#128197;</span>
+          <span class="nav-label">Planned</span>
+          <span class="nav-count" data-count="planned">0</span>
+        </button>
+        <button class="nav-item" data-view="important">
+          <span class="nav-icon">&#9733;</span>
+          <span class="nav-label">Important</span>
+          <span class="nav-count" data-count="important">0</span>
+        </button>
+        <button class="nav-item" data-view="completed">
+          <span class="nav-icon">&#10003;</span>
+          <span class="nav-label">Completed</span>
+          <span class="nav-count" data-count="completed">0</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h1 id="view-title">My Day</h1>
+          <p id="view-date" class="view-date"></p>
+        </div>
+      </header>
+
+      <section class="task-list" id="task-list"></section>
+
+      <!-- Add task bar -->
+      <form class="add-bar" id="add-form" autocomplete="off">
+        <button type="button" class="add-plus" aria-label="Add">+</button>
+        <input
+          type="text"
+          id="task-input"
+          class="add-input"
+          placeholder="Add a task"
+          maxlength="200"
+          required
+        />
+        <input type="datetime-local" id="task-due" class="add-due" title="Schedule / remind" />
+        <select id="task-repeat" class="add-repeat" title="Repeat">
+          <option value="none">Does not repeat</option>
+          <option value="hourly">Every hour</option>
+          <option value="daily">Every day</option>
+          <option value="weekly">Every week</option>
+          <option value="weekday:0">Every Sunday</option>
+          <option value="weekday:1">Every Monday</option>
+          <option value="weekday:2">Every Tuesday</option>
+          <option value="weekday:3">Every Wednesday</option>
+          <option value="weekday:4">Every Thursday</option>
+          <option value="weekday:5">Every Friday</option>
+          <option value="weekday:6">Every Saturday</option>
+        </select>
+        <button type="button" id="task-important" class="add-star" title="Mark important" aria-pressed="false">&#9734;</button>
+        <button type="submit" class="add-submit">Add</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Edit modal -->
+  <div class="modal-overlay" id="edit-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>Edit task</h2>
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="edit-title" maxlength="200" />
+      </label>
+      <label class="field">
+        <span>Due / remind at</span>
+        <input type="datetime-local" id="edit-due" />
+      </label>
+      <label class="field">
+        <span>Repeat</span>
+        <select id="edit-repeat">
+          <option value="none">Does not repeat</option>
+          <option value="hourly">Every hour</option>
+          <option value="daily">Every day</option>
+          <option value="weekly">Every week</option>
+          <option value="weekday:0">Every Sunday</option>
+          <option value="weekday:1">Every Monday</option>
+          <option value="weekday:2">Every Tuesday</option>
+          <option value="weekday:3">Every Wednesday</option>
+          <option value="weekday:4">Every Thursday</option>
+          <option value="weekday:5">Every Friday</option>
+          <option value="weekday:6">Every Saturday</option>
+        </select>
+      </label>
+      <label class="field-check">
+        <input type="checkbox" id="edit-important" />
+        <span>Mark as important</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="edit-cancel">Cancel</button>
+        <button type="button" class="btn-primary" id="edit-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
